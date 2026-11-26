@@ -1,0 +1,51 @@
+---
+layout: default
+title: "BBC News"
+description: "BBC News 精读笔记：原文、逐段译文与重点词汇讲解。"
+---
+
+{% assign articles = site.pages | where: "layout", "article" | sort: "date" | reverse %}
+
+<main class="news-page">
+  <section class="news-hero">
+    <div class="page-shell">
+      <span class="eyebrow">Reading lab · BBC News</span>
+      <h1>用真实新闻，练真正的阅读。</h1>
+      <p>这里的每篇文章都来自 BBC News，并附上逐段译文和生词讲解。先读英文，再看对照，最后把词记牢。</p>
+      <div class="news-hero-stats">
+        <div><strong>{{ articles.size }}</strong><span>已收录文章</span></div>
+        <div><strong>EN → CN</strong><span>逐段对照</span></div>
+        <div><strong>RP</strong><span>英式音标注词</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-list-section">
+    <div class="page-shell">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">All articles</span>
+          <h2 class="section-title">精读列表</h2>
+        </div>
+        <p class="section-desc">按更新时间排列。点开一篇，慢慢读。</p>
+      </div>
+
+      <div class="news-list">
+        {% for article in articles %}
+          <a class="news-row reveal" href="{{ article.url | relative_url }}">
+            <time class="news-row-date" datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: '%Y.%m.%d' }}</time>
+            <div>
+              <h2>{{ article.title }}</h2>
+              <p>{{ article.excerpt | default: 'BBC News 精读笔记，包含逐段译文与重点词汇讲解。' | strip_html | truncate: 130 }}</p>
+            </div>
+            <span class="news-row-arrow" aria-hidden="true">→</span>
+          </a>
+        {% else %}
+          <div class="empty-state">
+            还没有文章。把带 <code>layout: article</code> 的 Markdown 文件放进 <code>bbc_news/</code> 就会自动出现在这里。
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>

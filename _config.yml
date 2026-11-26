@@ -1,0 +1,19 @@
+title: gsonkeno
+description: A programmer learning English through code and BBC News.
+baseurl: ""
+url: ""
+theme: null
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+permalink: pretty
+timezone: Asia/Shanghai
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - jekyll_compat.rb
+  - serve.sh
+  - vendor
+  - .bundle
