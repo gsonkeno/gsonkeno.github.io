@@ -15,5 +15,6 @@ exclude:
   - Gemfile.lock
   - jekyll_compat.rb
   - serve.sh
+  - skills
   - vendor
   - .bundle

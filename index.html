@@ -6,6 +6,7 @@ description: "程序员 gsonkeno 的个人主页：写代码，也用 BBC News �
 
 {% assign articles = site.pages | where: "layout", "article" | sort: "date" | reverse %}
 {% assign featured = articles | slice: 0, 3 %}
+{% assign latest = articles | first %}
 
 <main class="home">
   <section class="hero">
@@ -129,6 +130,7 @@ read(<span class="code-str">"BBC News"</span>)
         <div>
           <span class="section-kicker">03 / Reading list</span>
           <h2 class="section-title">最近在读</h2>
+          <p class="section-desc">目前收录 {{ articles.size }} 篇 BBC News 精读，按原文发布时间排列，最近发布：{{ latest.title }}。逐段译文，六级 / 雅思重点词汇标红讲解。</p>
         </div>
         <a class="text-link" href="{{ site.baseurl }}/bbc_news/">查看全部 <span aria-hidden="true">→</span></a>
       </div>
