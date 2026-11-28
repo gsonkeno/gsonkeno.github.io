@@ -7,6 +7,8 @@ description: "程序员 gsonkeno 的个人主页：写代码，也用 BBC News �
 {% assign articles = site.pages | where: "layout", "article" | sort: "date" | reverse %}
 {% assign featured = articles | slice: 0, 3 %}
 {% assign latest = articles | first %}
+{% assign ielts_notes = site.pages | where: "layout", "ielts_reading" | sort: "date" | reverse %}
+{% assign ielts_count = ielts_notes | size %}
 
 <main class="home">
   <section class="hero">
@@ -14,15 +16,17 @@ description: "程序员 gsonkeno 的个人主页：写代码，也用 BBC News �
       <div class="hero-copy reveal">
         <span class="eyebrow">Programmer · English learner</span>
         <h1>把代码写好，<br>也把<em>世界</em>读懂。</h1>
-        <p class="hero-lead">这里是 gsonkeno 的个人主页。白天写程序，晚上读 BBC News；把真实报道拆成能读懂、能记住、能复用的英语材料。</p>
+        <p class="hero-lead">这里是 gsonkeno 的个人主页。白天写程序，晚上读 BBC News 和雅思阅读；把真实材料拆成能读懂、能记住、能复用的英语笔记。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="{{ site.baseurl }}/bbc_news/">开始阅读 BBC News <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#ielts-reading">雅思阅读精读</a>
           <a class="btn btn-ghost" href="#about">关于我的学习</a>
         </div>
         <div class="hero-facts">
           <div class="fact"><strong>CET-4 passed</strong><span>六级仍在路上</span></div>
           <div class="fact"><strong>Reading first</strong><span>当前主攻阅读</span></div>
-          <div class="fact"><strong>{{ articles.size }} articles</strong><span>持续精读中</span></div>
+          <div class="fact"><strong>{{ articles.size }} BBC articles</strong><span>BBC News 精读</span></div>
+          <div class="fact"><strong>{{ ielts_count }} IELTS readings</strong><span>雅思阅读精读</span></div>
         </div>
       </div>
 
@@ -130,7 +134,7 @@ read(<span class="code-str">"BBC News"</span>)
         <div>
           <span class="section-kicker">03 / Reading list</span>
           <h2 class="section-title">最近在读</h2>
-          <p class="section-desc">目前收录 {{ articles.size }} 篇 BBC News 精读，按原文发布时间排列，最近发布：{{ latest.title }}。逐段译文，六级 / 雅思重点词汇标红讲解。</p>
+          <p class="section-desc">目前收录 {{ articles.size }} 篇 BBC News 精读与 {{ ielts_count }} 篇 IELTS 阅读精读；BBC News 按原文发布时间排列，最近发布：{{ latest.title }}。</p>
         </div>
         <a class="text-link" href="{{ site.baseurl }}/bbc_news/">查看全部 <span aria-hidden="true">→</span></a>
       </div>
@@ -151,6 +155,33 @@ read(<span class="code-str">"BBC News"</span>)
         {% else %}
           <div class="empty-state">暂时还没有文章，去 <a href="{{ site.baseurl }}/bbc_news/">BBC News</a> 看看。</div>
         {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ielts-reading">
+    <div class="page-shell">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">04 / IELTS Reading</span>
+          <h2 class="section-title">雅思阅读精读</h2>
+          <p class="section-desc">已收录 {{ ielts_count }} 篇雅思阅读精读。每篇保留原材料全文，逐段给出译文、雅思词汇（英式音标，原文首次出现处红色加粗）、熟词生义与重要短语、长难句分析；篇数随 ielts_reading/ 中的 Markdown 文档自动更新。</p>
+        </div>
+      </div>
+      <div class="news-list">
+        {% for note in ielts_notes %}
+          <a class="news-row reveal" href="{{ note.url | relative_url }}">
+            <span class="news-row-date">IELTS READING</span>
+            <div>
+              <h2>{{ note.title }}</h2>
+              <p>{{ note.excerpt | default: '雅思阅读精读笔记：原材料 + 逐段译文 + 雅思词汇讲解 + 长难句分析。' | strip_html | truncate: 110 }}</p>
+            </div>
+            <span class="news-row-arrow" aria-hidden="true">→</span>
+          </a>
+        {% endfor %}
+        {% if ielts_count == 0 %}
+          <div class="empty-state">暂时还没有雅思阅读精读，把 Markdown 文档放进 ielts_reading/ 就会自动出现在这里。</div>
+        {% endif %}
       </div>
     </div>
   </section>
